@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trang cá nhân — Thành viên mới (Màu Pastel Hồng)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root{
+      /* 🔥 CÁC BIẾN MÀU ĐÃ CHUYỂN SANG TÔNG HỒNG 🔥 */
+      --pastel-pink: #fde2e4;     /* Màu nền chính (Rất nhạt) */
+      --accent-pink: #ff9aa2;     /* Màu điểm nhấn (Hồng san hô) */
+      --text-dark-pink: #9e4a50;  /* Màu chữ đậm và border */
+      
+      --card-bg: rgba(255,255,255,0.7);
+      --glass-blur: 10px;
+      --max-width: 800px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter,system-ui,Arial,sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      /* Dùng màu hồng pastel mới */
+      background:var(--pastel-pink); 
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Ảnh nền được chèn bằng thẻ <img> */
+    .background-image-fixed {
+        position: absolute;
+        inset: 0;
+        z-index: 0; 
+        width: 100%;
+        height: 100vh;
+        object-fit: cover; 
+        
+        /* ĐỘ MỜ 4px */
+        filter: blur(4px) brightness(0.95);
+        transform: scale(1.05);
+    }
+    
+    /* Card giới thiệu (Profile Card) */
+    .card{
+      position:relative;
+      z-index:1; 
+      max-width:var(--max-width);
+      width:100%;
+      background:linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+      border-radius:20px;
+      padding:25px;
+      /* Box-shadow dùng tông hồng/đỏ nhạt */
+      box-shadow:0 15px 40px rgba(255,154,162,0.3);
+      backdrop-filter: blur(var(--glass-blur));
+      border:1px solid rgba(255,255,255,0.4);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+
+    /* Ảnh đại diện */
+    .profile-pic-area{
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      overflow:hidden;
+      margin-bottom:20px;
+      /* Border dùng màu điểm nhấn hồng */
+      border:5px solid var(--accent-pink);
+      box-shadow:0 0 0 8px rgba(255, 154, 162, 0.3);
+      
+      /* VỊ TRÍ ẢNH PROFILE (Lê Bùi Thảo Nhi) */
+      background-image: url('https://i.pinimg.com/736x/a7/f3/e3/a7f3e3f764240e539120de87a2b6ba0d.jpg'); 
+      background-size: cover;
+      background-position: center;
+    }
+
+    .profile-pic-area img {
+        display: none; 
+    }
+
+    .name-title{
+      margin-bottom:20px;
+    }
+
+    .name{
+      font-size:30px;
+      font-weight:700;
+      /* Màu chữ đậm hồng */
+      color:var(--text-dark-pink);
+      margin:0;
+    }
+
+    .title{
+      font-size:16px;
+      font-weight:400;
+      /* Màu chữ nhạt hơn */
+      color:#cc8e93;
+      margin-top:4px;
+    }
+
+    /* Khu vực thông tin chi tiết */
+    .details{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:15px;
+      width:100%;
+      max-width:500px;
+      margin-top:10px;
+      text-align:left;
+      margin-bottom: 25px; 
+    }
+
+    .detail-item{
+      display:flex;
+      align-items:flex-start;
+      gap:15px;
+      padding:10px 15px;
+      background:rgba(255,255,255,0.6);
+      border-radius:12px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.05);
+      /* Border dùng màu điểm nhấn hồng */
+      border-left:4px solid var(--accent-pink);
+    }
+
+    .icon{
+      /* Icon dùng màu điểm nhấn hồng */
+      color:var(--accent-pink);
+      font-size:18px;
+      min-width:20px;
+      padding-top:2px;
+    }
+
+    .content-area{
+      flex:1;
+    }
+
+    .label{
+      font-weight:600;
+      /* Màu label (Hồng đất) */
+      color:#d4a0a4;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      margin-bottom:2px;
+    }
+
+    .value{
+      /* Màu chữ đậm hồng */
+      color:var(--text-dark-pink);
+      font-size:15px;
+      font-weight:400;
+      line-height:1.4;
+    }
+    
+    .quote-style{
+      font-style:italic;
+      font-weight:500;
+    }
+    
+    .email-link{
+        /* Màu chữ đậm hồng */
+        color: var(--text-dark-pink);
+        text-decoration: none;
+    }
+
+    @media (min-width: 600px) {
+      .details {
+        grid-template-columns: 1fr 1fr;
+      }
+      .detail-item:last-child {
+        grid-column: 1 / span 2; 
+      }
+    }
+    
+    /* === NÚT QUAY LẠI TRANG CHÍNH === */
+    .back-button {
+      display: inline-block;
+      padding: 10px 25px;
+      /* Background dùng màu điểm nhấn hồng */
+      background-color: var(--accent-pink); 
+      color: var(--text-dark-pink);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: background-color 0.3s, transform 0.2s;
+      /* Shadow dùng tông hồng nhạt */
+      box-shadow: 0 4px 10px rgba(255, 154, 162, 0.4);
+      margin-top: 10px;
+    }
+
+    .back-button:hover {
+        background-color: #f7a6b4; /* Hồng đậm hơn khi hover */
+        transform: translateY(-2px);
+    }
+
+    /* === HIỆU ỨNG STICKER BAY BAY === */
+    .sticker{
+      position:absolute;
+      width:70px; 
+      opacity:0.9;
+      animation:fly 12s linear infinite; 
+    }
+
+    /* Tinh chỉnh vị trí sticker */
+    .sticker:nth-child(1){top:10%;left:5%;animation-duration:14s} 
+    .sticker:nth-child(2){bottom:10%;right:5%;animation-duration:11s} 
+    .sticker:nth-child(3){top:50%;left:10%;animation-duration:13s}
+    .sticker:nth-child(4){top:20%;right:15%;animation-duration:12s}
+    .sticker:nth-child(5){bottom:20%;left:15%;animation-duration:15s} 
+
+    @keyframes fly{
+      0%{transform:translateY(0) rotate(0deg)}
+      50%{transform:translateY(-40px) rotate(10deg)} 
+      100%{transform:translateY(0) rotate(0deg)}
+    }
+    /* =================== */
+  </style>
+</head>
+
+<body>
+
+  <img 
+    src="https://i.pinimg.com/736x/62/94/45/629445a67bb0e198b02336feb6315483.jpg" 
+    class="background-image-fixed" 
+    alt="Ảnh nền pastel hồng"
+  >
+
+  <img src="https://i.pinimg.com/1200x/60/e5/83/60e583bf9afac7aa16aade50878d022f.jpg" class="sticker">
+  <img src="https://i.pinimg.com/1200x/29/4f/71/294f71c088a2f17e5752228b52971c61.jpg" class="sticker">
+  <img src="https://i.pinimg.com/1200x/ac/05/d4/ac05d49a8a118a0b8ea4042c12f984c4.jpg" class="sticker">
+  <img src="https://i.pinimg.com/736x/ca/00/52/ca005219d26f693abfa83afd4ce3575a.jpg" class="sticker">
+  <img src="https://i.pinimg.com/736x/ca/00/52/ca005219d26f693abfa83afd4ce3575a.jpg" class="sticker">
+  
+  <div class="card">
+    <div class="profile-pic-area">
+    </div>
+
+    <div class="name-title">
+      <h1 class="name">Lê Bùi Thảo Nhi</h1>
+      <p class="title">Thành viên nhóm</p>
+    </div>
+
+    <div class="details">
+
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-cake-candles"></i></div>
+        <div class="content-area">
+          <div class="label">Ngày sinh</div>
+          <div class="value">04/10/2008</div>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="content-area">
+          <div class="label">Sở thích</div>
+          <div class="value">Xem phim, đọc sách</div>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-music"></i></div>
+        <div class="content-area">
+          <div class="label">Âm nhạc</div>
+          <div class="value">Bài hát: "Die with smile" - Bruno</div>
+        </div>
+      </div>
+      
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="content-area">
+          <div class="label">Liên hệ</div>
+          <div class="value"><a href="mailto:thaonhi410@gmail.com" class="email-link">thaonhi410@gmail.com</a></div>
+        </div>
+      </div>
+      
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="content-area">
+          <div class="label">Châm ngôn sống</div>
+          <div class="value quote-style">"Chuyện nay chớ để mai."</div>
+        </div>
+      </div>
+
+    </div>
+    
+    <a href="#" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại Trang chính
+    </a>
+    
+  </div>
+
+</body>
+</html>
